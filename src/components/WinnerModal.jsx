@@ -1,13 +1,33 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, RotateCw } from 'lucide-react';
 import { sound } from '../utils/sound';
+import ActivityControls from './ActivityControls';
+import ChitGame from './ChitGame';
+import SantaGame from './SantaGame';
 
-export default function WinnerModal({ winner, onMarkCompleted, onSpinAgain }) {
+/**
+ * Popup shown after the wheel picks a participant.
+ * Stage 1: game selection  ·  Stage 2: Pick a Chit or Santa for a Day.
+ * Completion happens only through the DONE buttons (onDone).
+ */
+export default function WinnerModal({
+  participant,
+  game,
+  chit,
+  onChooseGame,
+  onOpenChit,
+  onBackToSelection,
+  onCancel,
+  onReturn,
+  onDone
+}) {
+  const participantId = participant?.id;
+
+  // Welcome confetti once when the participant is announced.
   useEffect(() => {
-    if (!winner) return;
+    if (participantId === undefined) return;
 
-    const end = Date.now() + 2500;
+    const end = Date.now() + 2000;
     const colors = ['#c41e3a', '#146b3a', '#ffd700', '#ffffff', '#0058a3'];
     let frameId;
 
@@ -18,47 +38,75 @@ export default function WinnerModal({ winner, onMarkCompleted, onSpinAgain }) {
     })();
 
     return () => cancelAnimationFrame(frameId);
-  }, [winner]);
+  }, [participantId]);
 
-  if (!winner) return null;
+  if (!participant) return null;
+
+  const choose = (g) => () => {
+    sound.playClick();
+    onChooseGame(g);
+  };
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title">
-      <div className="winner-modal-card">
-        <div className="modal-santa-header">🎅</div>
+      <div className={`winner-modal-card activity-card ${game ? 'in-game' : ''}`} data-testid="activity-card">
+        {!game && (
+          <>
+            <div className="modal-santa-header">🎅</div>
+            <h2 className="winner-greeting" id="winner-title">
+              🎄 YOUR CHRISTMAS TURN IS HERE!
+            </h2>
+            <p className="winner-subtitle">Choose your Christmas challenge!</p>
+          </>
+        )}
 
-        <h2 className="winner-greeting" id="winner-title">
-          🎅 HO HO HO! YOUR CHRISTMAS TURN IS HERE!
-        </h2>
-        <p className="winner-subtitle">Merry Christmas! 🎁✨</p>
-
-        <div className="winner-name-banner">
-          <div className="winner-name-text">{winner.name}</div>
+        <div className={`winner-name-banner ${game ? 'compact' : ''}`}>
+          <div className="winner-name-text" data-testid="winner-name">{participant.name}</div>
         </div>
 
-        <div className="winner-actions">
-          <button
-            className="btn-complete-confirm"
-            onClick={() => {
-              sound.playClick();
-              onMarkCompleted(winner);
-            }}
-          >
-            <CheckCircle2 size={22} />
-            <span>MARK AS COMPLETED</span>
-          </button>
+        {!game && (
+          <div className="game-options" data-testid="game-options">
+            <button type="button" className="game-option chit" onClick={choose('chit')} data-testid="opt-chit">
+              <span className="game-option-emoji">🎁</span>
+              <span className="game-option-label">PICK A CHIT</span>
+            </button>
+            <button type="button" className="game-option santa" onClick={choose('santa')} data-testid="opt-santa">
+              <span className="game-option-emoji">🎅</span>
+              <span className="game-option-label">SANTA FOR A DAY</span>
+            </button>
+          </div>
+        )}
 
-          <button
-            className="btn-spin-again"
-            onClick={() => {
+        {game === 'chit' && (
+          <ChitGame
+            chit={chit}
+            onOpen={() => {
               sound.playClick();
-              onSpinAgain();
+              onOpenChit();
             }}
-          >
-            <RotateCw size={18} />
-            <span>SPIN AGAIN</span>
-          </button>
-        </div>
+            onDrawAnother={onOpenChit}
+            onDone={() => {
+              sound.playClick();
+              onDone();
+            }}
+          />
+        )}
+
+        {game === 'santa' && (
+          <SantaGame
+            onDone={() => {
+              sound.playClick();
+              onDone();
+            }}
+          />
+        )}
+
+        <ActivityControls
+          inGame={!!game}
+          onBack={onBackToSelection}
+          onCancel={onCancel}
+          onReturn={onReturn}
+        />
       </div>
     </div>
   );

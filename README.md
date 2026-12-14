@@ -14,22 +14,33 @@ A fully standalone, frontend-only React app (Vite). There is no backend, databas
 ## Features
 
 - Spinning wheel containing **only Pending** participants (every segment has its own colour, quartic ease-out deceleration, pointer at the top, unbiased `crypto.getRandomValues` winner selection, final rotation computed so the pointer lands on the selected segment).
-- Winner popup with confetti and sound: **MARK AS COMPLETED** or **SPIN AGAIN**. Winning does *not* complete anyone; only the explicit button does.
+- Winner popup with confetti and sound leading into two Christmas games. Being selected does *not* complete anyone; only the organizer's **DONE – NEXT PARTICIPANT** does.
 - Dashboard: Total / Pending / Completed / Completion % (all computed live from JSON + localStorage).
 - Pending and Completed lists with search, status badges and counts; participants list with All / Pending / Completed filter.
 - Admin: Undo last completion, Reset all (with confirmation), Fullscreen, **Projector Mode** (large wheel, large SPIN button, large winner name; press `Esc` to leave).
 - Corrupted / outdated localStorage is handled: invalid, duplicate and removed ids are dropped, and a broken value falls back to "everyone Pending".
 
+## Christmas games (after the wheel picks a participant)
+
+After SPIN the popup shows the participant's name and two options:
+
+- **🎁 PICK A CHIT** – animated gift box → **OPEN YOUR CHIT** reveals exactly one of the 25 challenges (stored in [`src/data/chitChallenges.json`](src/data/chitChallenges.json), never listed in the UI). A chit is only drawn when the organizer clicks the button. Chits don't repeat until all 25 have been used, then the pool resets. Used chit ids are saved in `localStorage` (`ibm_ikea_christmas_2026_used_chits`).
+- **🎅 SANTA FOR A DAY** – a festive card with the "If you were Santa for one day…" question.
+
+Both games end with **DONE – NEXT PARTICIPANT**, the only way to mark the participant completed (same workflow for both). Navigation: *Back to Game Selection*, *Cancel Current Activity*, *Pick a Different Chit* and *Return to Wheel* – none of them completes anyone. The in-progress activity (participant, game, chit) is saved in `ibm_ikea_christmas_2026_activity`, so a refresh resumes where you were. **Reset All** also clears the chit history.
+
+To change the challenges edit `chitChallenges.json` (`id`, `emoji`, `text`; ids must be unique).
+
 ## Project structure
 
 ```
 src/
-  components/  Header, Dashboard, Statistics, SpinWheel, WinnerModal, PendingList,
-               CompletedList, ProjectorMode, ResetConfirmModal, CelebrationModal,
-               SnowEffect, ChristmasLights
-  data/        participants.json
-  hooks/       useParticipants.js
-  utils/       storage.js, participants.js, wheelUtils.js, sound.js
+  components/  Header, Dashboard, Statistics, SpinWheel, WinnerModal, ChitGame, SantaGame,
+               ActivityControls, PendingList, CompletedList, ProjectorMode,
+               ResetConfirmModal, CelebrationModal, SnowEffect, ChristmasLights
+  data/        participants.json, chitChallenges.json
+  hooks/       useParticipants.js, useActivity.js
+  utils/       storage.js, activityStorage.js, participants.js, chits.js, wheelUtils.js, sound.js
   App.jsx  main.jsx  styles.css
 ```
 

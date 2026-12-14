@@ -142,6 +142,52 @@ class SoundEngine {
     }
   }
 
+  // Sparkly reveal when a chit is opened
+  playChitReveal() {
+    if (this.muted) return;
+    try {
+      this.init();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      // Paper "whoosh"
+      const noise = this.ctx.createBufferSource();
+      const buffer = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * 0.25), this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      noise.buffer = buffer;
+      const nf = this.ctx.createBiquadFilter();
+      nf.type = 'highpass';
+      nf.frequency.setValueAtTime(2500, now);
+      const ng = this.ctx.createGain();
+      ng.gain.setValueAtTime(0.12 * this.volume, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      noise.connect(nf);
+      nf.connect(ng);
+      ng.connect(this.ctx.destination);
+      noise.start(now);
+
+      // Rising magical chime: G5 B5 D6 G6
+      [783.99, 987.77, 1174.66, 1567.98].forEach((freq, i) => {
+        const start = now + 0.12 + i * 0.09;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.2 * this.volume, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.7);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.75);
+      });
+    } catch (e) {
+      // ignore
+    }
+  }
+
+
   // Jingle Bells Melody
   playCelebrationJingle() {
     if (this.muted) return;

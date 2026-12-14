@@ -1,550 +1,62 @@
 [
-    {
-        "id":  1,
-        "name":  "Aarthi K"
-    },
-    {
-        "id":  2,
-        "name":  "Adeba Feroz"
-    },
-    {
-        "id":  3,
-        "name":  "Aleena Varghese"
-    },
-    {
-        "id":  4,
-        "name":  "Amit Kumar"
-    },
-    {
-        "id":  5,
-        "name":  "Ankireddygari Venkata Prabalya"
-    },
-    {
-        "id":  6,
-        "name":  "Ankith Shetty"
-    },
-    {
-        "id":  7,
-        "name":  "Apoorva H N"
-    },
-    {
-        "id":  8,
-        "name":  "Ashwitha Shetty"
-    },
-    {
-        "id":  9,
-        "name":  "Balkrishna Kumar"
-    },
-    {
-        "id":  10,
-        "name":  "BOYA HIMABINDU"
-    },
-    {
-        "id":  11,
-        "name":  "CHAITHANYA RAO"
-    },
-    {
-        "id":  12,
-        "name":  "Chamanth C"
-    },
-    {
-        "id":  13,
-        "name":  "Chandragiri Poojitha"
-    },
-    {
-        "id":  14,
-        "name":  "Charan Parla"
-    },
-    {
-        "id":  15,
-        "name":  "Chetan Hattoor"
-    },
-    {
-        "id":  16,
-        "name":  "Chinmay Chatterji"
-    },
-    {
-        "id":  17,
-        "name":  "Christy Melodia Daisy P"
-    },
-    {
-        "id":  18,
-        "name":  "Divya Shetty"
-    },
-    {
-        "id":  19,
-        "name":  "Firdose Taj"
-    },
-    {
-        "id":  20,
-        "name":  "GANESH MAYYA"
-    },
-    {
-        "id":  21,
-        "name":  "Hariharan Sivaramakrishnan"
-    },
-    {
-        "id":  22,
-        "name":  "Harsh Kumar Singh"
-    },
-    {
-        "id":  23,
-        "name":  "Harshitha Edpuganti"
-    },
-    {
-        "id":  24,
-        "name":  "Harshitha S"
-    },
-    {
-        "id":  25,
-        "name":  "HEMANT VINODKRISHNAN"
-    },
-    {
-        "id":  26,
-        "name":  "Samara Simha Chowdary Kakani"
-    },
-    {
-        "id":  27,
-        "name":  "Hirak Malakar"
-    },
-    {
-        "id":  28,
-        "name":  "Jasmine R"
-    },
-    {
-        "id":  29,
-        "name":  "Julekha B"
-    },
-    {
-        "id":  30,
-        "name":  "Jyoti Udnur"
-    },
-    {
-        "id":  31,
-        "name":  "K Raghavendra Bhat"
-    },
-    {
-        "id":  32,
-        "name":  "Karthik -"
-    },
-    {
-        "id":  33,
-        "name":  "Katru Ramya"
-    },
-    {
-        "id":  34,
-        "name":  "Kavya Valluri"
-    },
-    {
-        "id":  35,
-        "name":  "Kiran S"
-    },
-    {
-        "id":  36,
-        "name":  "Kooripriya Jayapal"
-    },
-    {
-        "id":  37,
-        "name":  "ksheera sagara manasa"
-    },
-    {
-        "id":  38,
-        "name":  "Likhita Patil"
-    },
-    {
-        "id":  39,
-        "name":  "Lingireddy Alekhya"
-    },
-    {
-        "id":  40,
-        "name":  "Maddireddy Deepthi"
-    },
-    {
-        "id":  41,
-        "name":  "Madhavi G"
-    },
-    {
-        "id":  42,
-        "name":  "Madhu Raju"
-    },
-    {
-        "id":  43,
-        "name":  "Manas Mohanty"
-    },
-    {
-        "id":  44,
-        "name":  "Manasa Dongre"
-    },
-    {
-        "id":  45,
-        "name":  "Mandalapu Prasanna"
-    },
-    {
-        "id":  46,
-        "name":  "Manikanta Gadamsetty"
-    },
-    {
-        "id":  47,
-        "name":  "Mohisina Begum Shaik"
-    },
-    {
-        "id":  48,
-        "name":  "Mounika Palagudi"
-    },
-    {
-        "id":  49,
-        "name":  "Mubeena kabeer"
-    },
-    {
-        "id":  50,
-        "name":  "Muthavarapu Geethanvitha"
-    },
-    {
-        "id":  51,
-        "name":  "Nandini Jayaram"
-    },
-    {
-        "id":  52,
-        "name":  "Neelambika Aneppanavar"
-    },
-    {
-        "id":  53,
-        "name":  "Nilamani Panda"
-    },
-    {
-        "id":  54,
-        "name":  "Nilanjana Mukherjee"
-    },
-    {
-        "id":  55,
-        "name":  "Nima T M"
-    },
-    {
-        "id":  56,
-        "name":  "Nruthya B R"
-    },
-    {
-        "id":  57,
-        "name":  "Pranathi Y"
-    },
-    {
-        "id":  58,
-        "name":  "Prasanna Kumari"
-    },
-    {
-        "id":  59,
-        "name":  "Prasanna Shetty"
-    },
-    {
-        "id":  60,
-        "name":  "Praveen Shantharam"
-    },
-    {
-        "id":  61,
-        "name":  "Pravin Tiwari"
-    },
-    {
-        "id":  62,
-        "name":  "Preeti Jain"
-    },
-    {
-        "id":  63,
-        "name":  "Pushparani M"
-    },
-    {
-        "id":  64,
-        "name":  "Rajani K P"
-    },
-    {
-        "id":  65,
-        "name":  "Ranganatha S C"
-    },
-    {
-        "id":  66,
-        "name":  "Rashmi Moodi"
-    },
-    {
-        "id":  67,
-        "name":  "RIZWANA FIRDOSE N"
-    },
-    {
-        "id":  68,
-        "name":  "Aditi Chakravorty"
-    },
-    {
-        "id":  69,
-        "name":  "Vijay Kumar G S"
-    },
-    {
-        "id":  70,
-        "name":  "Sandra Narayan"
-    },
-    {
-        "id":  71,
-        "name":  "SANGEETA SHARMA"
-    },
-    {
-        "id":  72,
-        "name":  "Sangeetha R"
-    },
-    {
-        "id":  73,
-        "name":  "Sanghita Datta"
-    },
-    {
-        "id":  74,
-        "name":  "Sheethal Binoy"
-    },
-    {
-        "id":  75,
-        "name":  "Shiuli Shaw"
-    },
-    {
-        "id":  76,
-        "name":  "Shreya K G"
-    },
-    {
-        "id":  77,
-        "name":  "Shubham Prakash"
-    },
-    {
-        "id":  78,
-        "name":  "Sonali Sharma"
-    },
-    {
-        "id":  79,
-        "name":  "Sourav Kumar"
-    },
-    {
-        "id":  80,
-        "name":  "Sowmya J M"
-    },
-    {
-        "id":  81,
-        "name":  "Spandana Gudise"
-    },
-    {
-        "id":  82,
-        "name":  "Sri Sai Swetha Lalitha Eswari Bathula"
-    },
-    {
-        "id":  83,
-        "name":  "Sujith S S"
-    },
-    {
-        "id":  84,
-        "name":  "Swetha Shree"
-    },
-    {
-        "id":  85,
-        "name":  "Tejaswini Javangula"
-    },
-    {
-        "id":  86,
-        "name":  "Udaya Bhanu Bairapi"
-    },
-    {
-        "id":  87,
-        "name":  "Vainu H"
-    },
-    {
-        "id":  88,
-        "name":  "Varshini J"
-    },
-    {
-        "id":  89,
-        "name":  "Venkata Krishna Grandhi"
-    },
-    {
-        "id":  90,
-        "name":  "Vidya Erappa Kokkalera"
-    },
-    {
-        "id":  91,
-        "name":  "Vijayata Dass"
-    },
-    {
-        "id":  92,
-        "name":  "Vinaya Irodi"
-    },
-    {
-        "id":  93,
-        "name":  "Yamuna K"
-    },
-    {
-        "id":  94,
-        "name":  "Manasa Tarlana"
-    },
-    {
-        "id":  95,
-        "name":  "Guru Nandini Gangireddy Gari"
-    },
-    {
-        "id":  96,
-        "name":  "SATHVIK K"
-    },
-    {
-        "id":  97,
-        "name":  "JADA SUNIL"
-    },
-    {
-        "id":  98,
-        "name":  "B Kavya"
-    },
-    {
-        "id":  99,
-        "name":  "Harshita Jain"
-    },
-    {
-        "id":  100,
-        "name":  "Nithyashree V"
-    },
-    {
-        "id":  101,
-        "name":  "Vanitha Kiran"
-    },
-    {
-        "id":  102,
-        "name":  "RAJEEB MAHARANA"
-    },
-    {
-        "id":  103,
-        "name":  "Oviya S"
-    },
-    {
-        "id":  104,
-        "name":  "Prachi Amol Pusdekar"
-    },
-    {
-        "id":  105,
-        "name":  "Abhishek V P"
-    },
-    {
-        "id":  106,
-        "name":  "Yash Ingolikar"
-    },
-    {
-        "id":  107,
-        "name":  "Somnath Basak"
-    },
-    {
-        "id":  108,
-        "name":  "Abhilipsa Das"
-    },
-    {
-        "id":  109,
-        "name":  "Dheeraj D"
-    },
-    {
-        "id":  110,
-        "name":  "N Bhavana Sai"
-    },
-    {
-        "id":  111,
-        "name":  "sandesh Bala"
-    },
-    {
-        "id":  112,
-        "name":  "Gautam Patil"
-    },
-    {
-        "id":  113,
-        "name":  "Nirmal Dhapodkar"
-    },
-    {
-        "id":  114,
-        "name":  "SREELAKSHMI A S"
-    },
-    {
-        "id":  115,
-        "name":  "sheetal Baswaraj"
-    },
-    {
-        "id":  116,
-        "name":  "K SNEHALATHA"
-    },
-    {
-        "id":  117,
-        "name":  "Saloni Dubey"
-    },
-    {
-        "id":  118,
-        "name":  "Shwetha S"
-    },
-    {
-        "id":  119,
-        "name":  "CH. Ravinder"
-    },
-    {
-        "id":  120,
-        "name":  "KALYAN SAHU"
-    },
-    {
-        "id":  121,
-        "name":  "karre Anand"
-    },
-    {
-        "id":  122,
-        "name":  "Raghav Thapliyal"
-    },
-    {
-        "id":  123,
-        "name":  "V S MONISH KUMAR"
-    },
-    {
-        "id":  124,
-        "name":  "Jins Benny"
-    },
-    {
-        "id":  125,
-        "name":  "Praveen Alex"
-    },
-    {
-        "id":  126,
-        "name":  "PHANEENDRA ASA"
-    },
-    {
-        "id":  127,
-        "name":  "Vijaya Bhaskara Reddy"
-    },
-    {
-        "id":  128,
-        "name":  "D Jyotheeswar Reddy"
-    },
-    {
-        "id":  129,
-        "name":  "Bonnie Sarkar"
-    },
-    {
-        "id":  130,
-        "name":  "Rupesh Singh"
-    },
-    {
-        "id":  131,
-        "name":  "Priyadarshini Bakiyaraj"
-    },
-    {
-        "id":  132,
-        "name":  "Shanmukha Priya Aila"
-    },
-    {
-        "id":  133,
-        "name":  "Shalini M L"
-    },
-    {
-        "id":  134,
-        "name":  "Sonali ."
-    },
-    {
-        "id":  135,
-        "name":  "Vikyath Holla K"
-    },
-    {
-        "id":  136,
-        "name":  "Naresh Maddiboyina"
-    },
-    {
-        "id":  137,
-        "name":  "Aman Kumar"
-    }
+  { "id": 1, "name": "Aleena Varghese" },
+  { "id": 2, "name": "Balkrishna Kumar" },
+  { "id": 3, "name": "Charan Parla" },
+  { "id": 4, "name": "Firdose Taj" },
+  { "id": 5, "name": "Harshitha Edpuganti" },
+  { "id": 6, "name": "HEMANT VINODKRISHNAN" },
+  { "id": 7, "name": "Samara Simha Chowdary Kakani" },
+  { "id": 8, "name": "Jasmine R" },
+  { "id": 9, "name": "Julekha B" },
+  { "id": 10, "name": "Jyoti Udnur" },
+  { "id": 11, "name": "K Raghavendra Bhat" },
+  { "id": 12, "name": "Karthik -" },
+  { "id": 13, "name": "Katru Ramya" },
+  { "id": 14, "name": "Kiran S" },
+  { "id": 15, "name": "Likhita Patil" },
+  { "id": 16, "name": "Madhu Raju" },
+  { "id": 17, "name": "Manas Mohanty" },
+  { "id": 18, "name": "Mandalapu Prasanna" },
+  { "id": 19, "name": "Mohisina Begum Shaik" },
+  { "id": 20, "name": "Mounika Palagudi" },
+  { "id": 21, "name": "Muthavarapu Geethanvitha" },
+  { "id": 22, "name": "Nilanjana Mukherjee" },
+  { "id": 23, "name": "Nima T M" },
+  { "id": 24, "name": "Nruthya B R" },
+  { "id": 25, "name": "Pranathi Y" },
+  { "id": 26, "name": "Prasanna Kumari" },
+  { "id": 27, "name": "Praveen Shantharam" },
+  { "id": 28, "name": "Pravin Tiwari" },
+  { "id": 29, "name": "Rajani K P" },
+  { "id": 30, "name": "Ranganatha S C" },
+  { "id": 31, "name": "Rashmi Moodi" },
+  { "id": 32, "name": "Vijay Kumar G S" },
+  { "id": 33, "name": "Sangeetha R" },
+  { "id": 34, "name": "Sheethal Binoy" },
+  { "id": 35, "name": "Shubham Prakash" },
+  { "id": 36, "name": "Sourav Kumar" },
+  { "id": 37, "name": "Sowmya J M" },
+  { "id": 38, "name": "Sujith S S" },
+  { "id": 39, "name": "Udaya Bhanu Bairapi" },
+  { "id": 40, "name": "Vainu H" },
+  { "id": 41, "name": "Venkata Krishna Grandhi" },
+  { "id": 42, "name": "Vidya Erappa Kokkalera" },
+  { "id": 43, "name": "Vijayata Dass" },
+  { "id": 44, "name": "Vinaya Irodi" },
+  { "id": 45, "name": "Guru Nandini Gangireddy Gari" },
+  { "id": 46, "name": "Kooripriya Jayapal" },
+  { "id": 47, "name": "B Kavya" },
+  { "id": 48, "name": "RAJEEB MAHARANA" },
+  { "id": 49, "name": "K SNEHALATHA" },
+  { "id": 50, "name": "Harshita Jain" },
+  { "id": 51, "name": "Harsh Kumar Singh" },
+  { "id": 52, "name": "Gautam Patil" },
+  { "id": 53, "name": "Shwetha S" },
+  { "id": 54, "name": "Shalini M L" },
+  { "id": 55, "name": "Nithyashree V" },
+  { "id": 56, "name": "V S MONISH KUMAR" },
+  { "id": 57, "name": "SREELAKSHMI A S" },
+  { "id": 58, "name": "sandesh Bala" },
+  { "id": 59, "name": "Saloni Dubey" },
+  { "id": 60, "name": "Nilamani Panda" }
 ]

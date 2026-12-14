@@ -10,6 +10,7 @@ import CelebrationModal from './components/CelebrationModal';
 import ProjectorMode from './components/ProjectorMode';
 import SnowEffect from './components/SnowEffect';
 import { useParticipants } from './hooks/useParticipants';
+import { useActivity } from './hooks/useActivity';
 import { sound } from './utils/sound';
 import { AlertCircle, X } from 'lucide-react';
 
@@ -26,11 +27,27 @@ export default function App() {
     resetAll
   } = useParticipants();
 
+  const {
+    activity,
+    chit,
+    startActivity,
+    chooseGame,
+    drawNewChit,
+    backToSelection,
+    cancelActivity,
+    finishActivity,
+    resetActivityData
+  } = useActivity();
+
   const [notification, setNotification] = useState(null);
   const notifyTimer = useRef(null);
 
   const [isSpinning, setIsSpinning] = useState(false);
-  const [selectedWinner, setSelectedWinner] = useState(null);
+
+  // The participant currently taking their turn (must still be Pending).
+  const activeParticipant = activity
+    ? pendingParticipants.find((p) => p.id === activity.participantId) ?? null
+    : null;
 
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isCelebrationModalOpen, setIsCelebrationModalOpen] = useState(false);
@@ -47,6 +64,11 @@ export default function App() {
   }, []);
 
   useEffect(() => () => clearTimeout(notifyTimer.current), []);
+
+  // Drop a stale activity (participant completed / removed / reset elsewhere).
+  useEffect(() => {
+    if (activity && !activeParticipant) cancelActivity();
+  }, [activity, activeParticipant, cancelActivity]);
 
   // Grand celebration when everyone has completed.
   useEffect(() => {
@@ -95,18 +117,24 @@ export default function App() {
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   }, []);
 
-  const handleMarkCompleted = (participant) => {
-    setSelectedWinner(null);
-    if (markCompleted(participant.id)) {
-      notify(`🎉 "${participant.name}" marked as Completed!`, 'success');
+  // The wheel picked someone: open the activity (nothing is completed yet).
+  const handleWinnerSelected = (participant) => startActivity(participant.id);
+
+  // Single completion workflow shared by both games (DONE – NEXT PARTICIPANT).
+  const handleDone = () => {
+    const name = activeParticipant?.name;
+    const id = finishActivity();
+    if (id === null) return;
+    if (markCompleted(id)) {
+      notify(`🎉 "${name}" marked as Completed! Spin for the next participant.`, 'success');
     } else {
-      notify(`"${participant.name}" is already completed.`, 'info');
+      notify(`"${name}" is already completed.`, 'info');
     }
   };
 
-  const handleSpinAgain = () => {
-    setSelectedWinner(null);
-    notify('Participant remains Pending and stays on the wheel.', 'info');
+  const handleCancel = () => {
+    cancelActivity();
+    notify('Activity cancelled. Participant remains Pending on the wheel.', 'info');
   };
 
   const handleUndo = (id) => {
@@ -116,9 +144,9 @@ export default function App() {
 
   const handleResetAll = () => {
     resetAll();
+    resetActivityData();
     setIsResetModalOpen(false);
     setIsCelebrationModalOpen(false);
-    setSelectedWinner(null);
     notify('All participants reset to Pending! Ready to spin.', 'success');
   };
 
@@ -165,7 +193,7 @@ export default function App() {
             <SpinWheel
               pendingParticipants={pendingParticipants}
               totalParticipants={stats.total}
-              onSelectWinner={setSelectedWinner}
+              onSelectWinner={handleWinnerSelected}
               isSpinning={isSpinning}
               setIsSpinning={setIsSpinning}
             />
@@ -189,7 +217,8 @@ export default function App() {
           stats={stats}
           isSpinning={isSpinning}
           setIsSpinning={setIsSpinning}
-          onSelectWinner={setSelectedWinner}
+          onSelectWinner={handleWinnerSelected}
+          busy={isSpinning || !!activeParticipant}
           onClose={closeProjector}
           onUndoLast={() => handleUndo()}
           canUndo={canUndo}
@@ -199,9 +228,15 @@ export default function App() {
       )}
 
       <WinnerModal
-        winner={selectedWinner}
-        onMarkCompleted={handleMarkCompleted}
-        onSpinAgain={handleSpinAgain}
+        participant={activeParticipant}
+        game={activeParticipant ? activity.game : null}
+        chit={chit}
+        onChooseGame={chooseGame}
+        onOpenChit={drawNewChit}
+        onBackToSelection={backToSelection}
+        onCancel={handleCancel}
+        onReturn={cancelActivity}
+        onDone={handleDone}
       />
 
       <ResetConfirmModal

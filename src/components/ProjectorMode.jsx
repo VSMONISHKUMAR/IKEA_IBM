@@ -7,6 +7,7 @@ export default function ProjectorMode({
   pendingParticipants,
   stats,
   isSpinning,
+  busy = false,
   setIsSpinning,
   onSelectWinner,
   onClose,
@@ -18,11 +19,11 @@ export default function ProjectorMode({
   // Esc closes projector mode (unless a spin is running).
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape' && !isSpinning) onClose();
+      if (e.key === 'Escape' && !isSpinning && !busy) onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isSpinning, onClose]);
+  }, [isSpinning, busy, onClose]);
 
   return (
     <div className="projector-mode" role="region" aria-label="Projector Mode">
@@ -50,10 +51,10 @@ export default function ProjectorMode({
           <button className="action-btn" onClick={onToggleSound} title="Toggle sound">
             {soundMuted ? <VolumeX size={22} /> : <Volume2 size={22} />}
           </button>
-          <button className="action-btn" onClick={onUndoLast} disabled={!canUndo || isSpinning} title="Undo last completion">
+          <button className="action-btn" onClick={onUndoLast} disabled={!canUndo || busy} title="Undo last completion">
             <Undo2 size={22} />
           </button>
-          <button className="action-btn danger" onClick={onClose} disabled={isSpinning} title="Exit Projector Mode (Esc)">
+          <button className="action-btn danger" onClick={onClose} disabled={busy} title="Exit Projector Mode (Esc)">
             <X size={22} />
             <span>Exit</span>
           </button>
